@@ -18,9 +18,7 @@ fun part1(itemIds: List<Int>): Int {
             minHeap.add(Pair(value, key))
             continue
         }
-        if (value > minHeap.peek().first) {
-            minHeap.add(Pair(value, key))
-        }
+        minHeap.add(Pair(value, key))
         if (minHeap.size > 3) {
             minHeap.remove()
         }
@@ -46,9 +44,7 @@ fun part2(itemIds: List<Int>): Int {
             maxHeap.add(Pair(value, key))
             continue
         }
-        if (value < maxHeap.peek().first) {
-            maxHeap.add(Pair(value, key))
-        }
+        maxHeap.add(Pair(value, key))
         if (maxHeap.size > 3) {
             maxHeap.remove()
         }
@@ -67,12 +63,12 @@ fun parseInput(path: String): List<Int> {
 fun main() {
     val sampleInput = parseInput("src/day01/sample_input.txt")
     val actualInput = parseInput("src/day01/input.txt")
-    println("Part 1")
+    println("Part 1 (609261609)")
     println("Sample Input: " + part1(sampleInput))
     println("Actual Input: " + part1(actualInput))
 
     println("")
 
-    println("Part 2")
+    println("Part 2 (136550880)")
     println("Actual Input: " + part2(actualInput))
 }
