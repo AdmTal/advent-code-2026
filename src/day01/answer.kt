@@ -61,7 +61,7 @@ fun parseInput(path: String): List<Int> {
 }
 
 fun main() {
-    val sampleInput = parseInput("src/day01/sample_input.txt")
+    val sampleInput = parseInput("src/day01/example_1.txt")
     val actualInput = parseInput("src/day01/input.txt")
     println("Part 1 (609261609)")
     println("Sample Input: " + part1(sampleInput))
