@@ -10,7 +10,7 @@ fun coord_exists(graph: Graph, x: Int, y: Int): Boolean {
     return x in graph && y in graph[x].orEmpty()
 }
 
-var debug = true
+var debug = false
 fun log(message: String) {
     if (debug) println(message)
 }
@@ -52,9 +52,10 @@ fun part2(dimensions: Dimensions, tree_coords: Graph): Int {
     val width = dimensions.second
 
     // Collection of C1 + C2s
-    val dedup_squares = mutableMapOf<Pair<Int, Int>, Pair<Int, Int>>()
+
 
     // For every Tree
+    val found_squares = mutableSetOf<String>()
     tree_coords.forEach { row_ind, cols ->
         cols.forEach { col_idx ->
             // For this tree, check all other trees (In the Quadrant Ahead and Below)
@@ -112,8 +113,20 @@ C4 = (2,0)
                         && coord_exists(tree_coords, corner_4_x, corner_4_y)
                     ) {
                         // TODO: Check for duplicates
-                        dedup_squares[Pair(corner_1_x, corner_1_y)] = Pair(corner_2_x, corner_2_y)
-                        dedup_squares[Pair(corner_2_x, corner_2_y)] = Pair(corner_1_x, corner_1_y)
+                        var square = arrayOf(
+                            Pair(corner_1_x, corner_1_y),
+                            Pair(corner_2_x, corner_2_y),
+                            Pair(corner_3_x, corner_3_y),
+                            Pair(corner_4_x, corner_4_y),
+                        )
+                        val square_id = square.sortedWith(compareBy({ it.first }, { it.second })).joinToString(",") { (a, b) -> "($a,$b)" }
+                        log(square_id)
+                        log(found_squares.toString())
+                        if (square_id in found_squares) {
+                            log("\t\tDUPLICATE")
+                            continue
+                        }
+                        found_squares.add(square_id)
                         log("\t\tHIT -> ($corner_3_x, $corner_3_y) -> ($corner_4_x, $corner_4_y)")
                         num_squares += 1
                     } else {
@@ -174,9 +187,9 @@ fun main() {
 
     test_cases = mapOf(
         "src/day03/part2_examples/example_1.txt" to 1,
-//        "src/day03/part2_examples/example_2.txt" to 1,
-//        "src/day03/part2_examples/example_3.txt" to 1,
-//        "src/day03/part2_examples/example_4.txt" to 1,
+        "src/day03/part2_examples/example_2.txt" to 1,
+        "src/day03/part2_examples/example_3.txt" to 1,
+        "src/day03/part2_examples/example_4.txt" to 1,
     )
 
     test_cases.forEach { filepath, expected ->
@@ -187,7 +200,7 @@ fun main() {
         }
     }
 
-//    answer = part2(input.first, input.second)
-//    println("Part 2: $answer")
+    answer = part2(input.first, input.second)
+    println("Part 2: $answer")
 
 }
